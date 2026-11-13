@@ -24,6 +24,7 @@
 
         ".config/BambuStudio"
         ".config/OrcaSlicer"
+        ".local/share/orca-slicer"
 
         ".cache/typst"
 
