@@ -40,6 +40,7 @@
         IPv6PrivacyExtensions = "yes";
         DHCP = "no";
       };
+      dhcpV6Config.UseDNS = false;
       gateway = [
         (lib.net.cidr.host 1 "192.168.178.0/24")
         (lib.net.cidr.host 1 "fd7a:3539:5f0e:0::/64")
