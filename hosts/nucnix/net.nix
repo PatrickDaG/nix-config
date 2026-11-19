@@ -78,6 +78,7 @@
 
     availableKernelModules = [
       "8021q"
+      "r8152" # Realtek RTL8153 USB Ethernet
     ];
     systemd.network = {
       enable = true;
