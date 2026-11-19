@@ -83,7 +83,6 @@
       dnsProvider = "cloudflare";
       # Bypass system DNS caches when checking short-lived ACME challenge records.
       dnsResolver = "1.1.1.1:53";
-      dnsPropagationCheck = true;
       reloadServices = [ "nginx" ];
       credentialFiles = {
         "CF_DNS_API_TOKEN_FILE" = config.age.secrets.cloudflare_token_acme.path;

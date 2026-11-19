@@ -14,12 +14,12 @@
     customComponents = with pkgs.home-assistant-custom-components; [
       waste_collection_schedule
       dwd
+      uix
     ];
     customLovelaceModules = with pkgs.home-assistant-custom-lovelace-modules; [
       bubble-card
       weather-card
       mini-graph-card
-      card-mod
       mushroom
       multiple-entity-row
       button-card
