@@ -78,6 +78,7 @@
 
     availableKernelModules = [
       "8021q"
+      "ax88179_178a" # ASIX AX88179 USB Ethernet
       "r8152" # Realtek RTL8153 USB Ethernet
     ];
     systemd.network = {
