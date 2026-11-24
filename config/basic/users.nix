@@ -61,6 +61,7 @@
       immich = uidGid 249;
       redis-immich = uidGid 250;
       greeter = uidGid 251;
+      colord = uidGid 252;
 
       systemd-oom = uidGid 300;
       systemd-coredump = uidGid 301;

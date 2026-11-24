@@ -47,7 +47,6 @@ in
 
             workspace-auto-back-and-forth = true;
           };
-          gestures.hot-corners.enable = false;
           binds = with config.lib.niri.actions; {
 
             "Mod+T".action = spawn "kitty";
