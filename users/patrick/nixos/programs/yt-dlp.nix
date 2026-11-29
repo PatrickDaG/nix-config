@@ -15,30 +15,12 @@
     };
   };
   hm.home.packages = [ pkgs.ytdlp-pot-provider ];
-  hm.xdg.configFile.yt-dlp-get-pot =
-    let
-      source = pkgs.fetchFromGitHub {
-        owner = "coletdjnz";
-        repo = "yt-dlp-get-pot";
-        tag = "v0.2.0";
-        hash = "sha256-c5iKnZ7rYckbqvEI20nymOV6/QJAWyu/FX0QM6ps2D4=";
-      };
-    in
-    {
-      inherit source;
-      target = "yt-dlp/plugins/yt-dlp-get-pot";
-    };
-  hm.xdg.configFile.bgutil-ytdlp-pot-provider =
-    let
-      source = pkgs.fetchFromGitHub {
-        owner = "Brainicism";
-        repo = "bgutil-ytdlp-pot-provider";
-        tag = "0.7.2";
-        hash = "sha256-IiPle9hZEHFG6bjMbe+psVJH0iBZXOMg3pjgoERH3Eg=";
-      };
-    in
-    {
-      source = "${source}/plugin";
-      target = "yt-dlp/plugins/bgutil-ytdlp-pot-provider";
-    };
+  hm.xdg.configFile.yt-dlp-get-pot = {
+    source = "${pkgs.yt-dlp-get-pot}/share/yt-dlp/plugins/yt-dlp-get-pot";
+    target = "yt-dlp/plugins/yt-dlp-get-pot";
+  };
+  hm.xdg.configFile.bgutil-ytdlp-pot-provider = {
+    source = pkgs.ytdlp-pot-provider.plugin;
+    target = "yt-dlp/plugins/bgutil-ytdlp-pot-provider";
+  };
 }

@@ -104,6 +104,36 @@
         config.cudaSupport = true;
       };
 
+      packages = {
+        inherit (pkgs)
+          ai-robots-txt
+          betterfox
+          deacsm
+          dedrm
+          goldfish
+          habitica
+          hass-theme-catppuccin
+          hass-theme-caule
+          hass-theme-cyberpunk
+          hass-theme-graphite
+          hass-theme-metrology
+          hass-theme-sundown
+          hass-theme-synthwave
+          koreader-sync
+          sd-switch
+          signal-to-blog
+          soulver-cpp
+          yt-dlp-get-pot
+          ytdlp-pot-provider
+          zsh-histdb
+          zsh-histdb-skim
+          ;
+        inherit (pkgs.home-assistant-custom-components) another_mvg bambu-lab solaredge-modbus;
+      }
+      // lib.optionalAttrs pkgs.stdenv.hostPlatform.isx86_64 {
+        inherit (pkgs) awakened-poe-trade mongodb-server-src mongosh-src;
+      };
+
       legacyPackages = pkgs;
       inherit pkgs;
     };

@@ -1,6 +1,7 @@
 { rustPlatform, fetchgit }:
 rustPlatform.buildRustPackage {
-  name = "signal-to-blog";
+  pname = "signal-to-blog";
+  version = "unstable-2024-11-10";
 
   src = fetchgit {
     url = "https://forge.lel.lol/patrick/signal-to-blog.git";

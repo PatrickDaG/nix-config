@@ -7,12 +7,7 @@
   ...
 }:
 let
-  robots = pkgs.fetchFromGitHub {
-    owner = "ai-robots-txt";
-    repo = "ai.robots.txt";
-    rev = "86d582b11cb651e2e5f0eb8a1fcabbcb7360181d";
-    hash = "sha256-Q30JQoqzMgxfmh6KfZsPVkF83X9VOx9Hv2/7yQ04kYs=";
-  };
+  robots = "${pkgs.ai-robots-txt}/share/ai-robots-txt/robots.txt";
 in
 {
   backups.storageBoxes.main = {
@@ -180,7 +175,7 @@ in
         else
           ${exe} admin auth update-oauth --id "$provider_id" ${args} --secret "$SECRET"
         fi
-        ln --symbolic --force "${robots}/robots.txt" "${config.services.forgejo.customDir}/robots.txt"
+        ln --symbolic --force "${robots}" "${config.services.forgejo.customDir}/robots.txt"
       '';
   };
 

@@ -11,5 +11,13 @@ _final: prev: {
         nim update-prs
       '';
     };
+    update-packages = prev.writeShellApplication {
+      name = "update-packages";
+      runtimeInputs = [
+        prev.jq
+        prev.nix-update
+      ];
+      text = builtins.readFile ./update-packages.sh;
+    };
   };
 }

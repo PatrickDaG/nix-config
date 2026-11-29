@@ -4,7 +4,8 @@
   sqlite,
 }:
 stdenv.mkDerivation {
-  name = "zsh-histdb";
+  pname = "zsh-histdb";
+  version = "unstable-2022-01-18";
   src = fetchFromGitHub {
     owner = "larkery";
     repo = "zsh-histdb";

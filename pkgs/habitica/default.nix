@@ -9,7 +9,8 @@
   krb5,
   callPackage,
   settings ? { },
-  writeScript,
+  writeShellScript,
+  nix-update,
 }:
 
 let
@@ -112,14 +113,9 @@ buildNpmPackage (finalAttrs: {
   passthru = {
     inherit settings;
     client = callPackage ./client.nix { settings = resolvedSettings; };
-    updateScript = writeScript "update-habitica" ''
-      #!/usr/bin/env nix-shell
-      #!nix-shell -i bash -p nix-update
-
+    updateScript = writeShellScript "update-habitica" ''
       set -euo pipefail
-
-      nix-update habitica
-      nix-update habitica.client --version=skip
+      exec ${lib.getExe nix-update} --flake habitica --subpackage client "$@"
     '';
   };
 

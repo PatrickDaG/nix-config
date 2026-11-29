@@ -498,79 +498,43 @@
   };
   systemd.services.home-assistant.preStart =
     let
-      modules = [
-        (pkgs.fetchFromGitHub {
-          owner = "catppuccin";
-          repo = "home-assistant";
-          rev = "e877188ca467e7bbe8991440f6b5f6b3d30347fc";
-          hash = "sha256-eUqYlaXNLPfaKn3xcRm5AQwTOKf70JF8cepibBb9KXc=";
-        })
-        (pkgs.fetchFromGitHub {
-          owner = "flejz";
-          repo = "hass-cyberpunk-2077-theme";
-          rev = "78077ad6298a5bbbc8de4c72858b43cedebaae12";
-          hash = "sha256-gSlykxPBKji7hAX9E2L7dDtK3zNcRvRjCq2+apgMjFg=";
-        })
-        (pkgs.fetchFromGitHub {
-          owner = "Madelena";
-          repo = "Metrology-for-Hass";
-          rev = "3e858768d5afba3f83de0d3fe836336cb20f11ea";
-          hash = "sha256-IBKIB5KandpjWyVQYXuUvTL3gHHjTLr7saskkqq3A0w=";
-        })
-        (pkgs.fetchFromGitHub {
-          owner = "ricardoquecria";
-          repo = "caule-themes-pack-1";
-          rev = "0ec8a4b7acf63d8618bcf2fdd968d6256e998acb";
-          hash = "sha256-biNz3ZO3nFfEgchoPu9M3lXiTj9BDxkUaZiCNq0Jy8M=";
-        })
-        (pkgs.fetchFromGitHub {
-          owner = "TilmanGriesel";
-          repo = "graphite";
-          rev = "bce4342b9f2423a14a09af703f6d22f9660d764e";
-          hash = "sha256-ZniV5Sw00ml1AaPx7oQZ1oorj01TLamrZV/a2wS8jVg=";
-        })
-        (pkgs.fetchFromGitHub {
-          owner = "am80l";
-          repo = "sundown";
-          rev = "bdfa827a2d3e524dae9637724053bf19567bbe5b";
-          hash = "sha256-PpqufsjWukAM/gQpet/m+n2+nQQWGVeow6F4yXI+oG8=";
-        })
-        (pkgs.fetchFromGitHub {
-          owner = "bbbenji";
-          repo = "synthwave-hass";
-          rev = "332617a96c3325dd845f90ff79f2a1f995a5006b";
-          hash = "sha256-zi6VNhKUlqy4VAMMqGL09V6RdIKxikkkEPp3+GyYhmg=";
-        })
+      themes = with pkgs; [
+        hass-theme-catppuccin
+        hass-theme-cyberpunk
+        hass-theme-metrology
+        hass-theme-caule
+        hass-theme-graphite
+        hass-theme-sundown
+        hass-theme-synthwave
       ];
     in
-    lib.mkBefore (
-      ''
-        if [[ -e ${config.services.home-assistant.configDir}/secrets.yaml ]]; then
-          rm ${config.services.home-assistant.configDir}/secrets.yaml
-        fi
+    lib.mkBefore (''
+      if [[ -e ${config.services.home-assistant.configDir}/secrets.yaml ]]; then
+        rm ${config.services.home-assistant.configDir}/secrets.yaml
+      fi
 
-        # Update influxdb token
-        # We don't use -i because it would require chown with is a @privileged syscall
-        INFLUXDB_TOKEN="$(cat ${config.age.secrets.hass-influxdb-token.path})" \
-          ${lib.getExe pkgs.yq-go} '.influxdb_token = strenv(INFLUXDB_TOKEN)' \
-          ${
-            config.age.secrets."home-assistant-secrets.yaml".path
-          } > ${config.services.home-assistant.configDir}/secrets.yaml
+      # Update influxdb token
+      # We don't use -i because it would require chown with is a @privileged syscall
+      INFLUXDB_TOKEN="$(cat ${config.age.secrets.hass-influxdb-token.path})" \
+        ${lib.getExe pkgs.yq-go} '.influxdb_token = strenv(INFLUXDB_TOKEN)' \
+        ${
+          config.age.secrets."home-assistant-secrets.yaml".path
+        } > ${config.services.home-assistant.configDir}/secrets.yaml
 
-        touch -a ${config.services.home-assistant.configDir}/{automations,scenes,scripts,manual}.yaml
-        mkdir -p ${config.services.home-assistant.configDir}/themes
-      ''
-      + lib.concatStringsSep "\n" (
-        lib.flip map modules (x: ''
-          for i in ${x}/themes/*; do
-            ln -fFns "$i" ${config.services.home-assistant.configDir}/themes/"$(basename "$i")"
+      touch -a ${config.services.home-assistant.configDir}/{automations,scenes,scripts,manual}.yaml
+      mkdir -p ${config.services.home-assistant.configDir}/{themes,www}
+
+      (
+        shopt -s nullglob
+        for theme in ${lib.escapeShellArgs (map toString themes)}; do
+          for directory in themes www; do
+            for asset in "$theme/share/home-assistant/$directory/"*; do
+              ln -fFns "$asset" "${config.services.home-assistant.configDir}/$directory/$(basename "$asset")"
+            done
           done
-          for i in ${x}/www/*; do
-            ln -fFns "$i" ${config.services.home-assistant.configDir}/www/"$(basename "$i")"
-          done
-        '')
+        done
       )
-    );
+    '');
   age.secrets.hass-influxdb-token = {
     generator.script = "alnum";
     mode = "440";

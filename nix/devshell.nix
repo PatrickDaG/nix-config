@@ -47,6 +47,10 @@
             help = "update nix configurations";
           }
           {
+            package = pkgs.pat-scripts.update-packages;
+            help = "Update local packages for this system";
+          }
+          {
             package = pkgs.nix-tree;
             help = "Show nix closure tree";
           }

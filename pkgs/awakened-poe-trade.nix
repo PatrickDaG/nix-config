@@ -22,7 +22,8 @@ let
   };
 in
 pkgs.appimageTools.wrapType2 {
-  name = "awakened-poe-trade";
+  pname = name;
+  inherit version;
   src = fetchurl {
     url = "https://github.com/SnosMe/awakened-poe-trade/releases/download/v${version}/${file}";
     hash = "sha256-b+cDOmU0s0MqP5ZgCacmAon8UqDejG4HcOqi+Uf2dEM=";

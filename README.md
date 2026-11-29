@@ -77,6 +77,22 @@ These are notable external flakes which this config depend upon
 
 ## How-To
 
+### Update local packages
+
+From the repository root, use `update-packages` to update all local targets for your system:
+
+```bash
+update-packages
+```
+
+This runs `nix-update --flake` with default options for each package, one at a time.
+It attempts every target, lists all failures at the end, and exits nonzero if any failed.
+Run packages that need extra options individually. For example:
+
+```bash
+nix-update --flake habitica --subpackage client
+```
+
 ### Add additional hosts
 
 2. Create host configuration in `hosts/<name>`

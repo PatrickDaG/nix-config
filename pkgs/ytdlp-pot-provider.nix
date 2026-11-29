@@ -13,19 +13,20 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "bgutil-ytdlp-pot-provider";
   version = "0.7.2";
 
-  src = "${
-    fetchFromGitHub {
-      owner = "Brainicism";
-      repo = "bgutil-ytdlp-pot-provider";
-      tag = finalAttrs.version;
-      hash = "sha256-IiPle9hZEHFG6bjMbe+psVJH0iBZXOMg3pjgoERH3Eg=";
-    }
-  }/server";
+  src = fetchFromGitHub {
+    owner = "Brainicism";
+    repo = "bgutil-ytdlp-pot-provider";
+    tag = finalAttrs.version;
+    hash = "sha256-IiPle9hZEHFG6bjMbe+psVJH0iBZXOMg3pjgoERH3Eg=";
+  };
+  sourceRoot = "${finalAttrs.src.name}/server";
 
   offlineCache = fetchYarnDeps {
-    yarnLock = finalAttrs.src + "/yarn.lock";
+    yarnLock = finalAttrs.src + "/server/yarn.lock";
     hash = "sha256-2LCzURu1rcchu4i/xLEiQojEwirQAdbXePfHAJczQMk=";
   };
+
+  passthru.plugin = "${finalAttrs.src}/plugin";
 
   nativeBuildInputs = [
     makeWrapper

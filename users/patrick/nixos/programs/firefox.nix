@@ -33,12 +33,7 @@ in
   };
   hm.programs.firefox =
     let
-      betterfox = pkgs.fetchFromGitHub {
-        owner = "yokoffing";
-        repo = "Betterfox";
-        rev = "142.0";
-        hash = "sha256-3xvZAMPdGfj8w2AaepWW5xAX05Ry+pN8peLMORKNTIc=";
-      };
+      betterfox = "${pkgs.betterfox}/share/betterfox";
     in
     {
       enable = true;

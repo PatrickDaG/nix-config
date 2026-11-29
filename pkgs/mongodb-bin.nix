@@ -1,36 +1,17 @@
 {
-  stdenv,
-  fetchurl,
-  openssl,
-  xz,
-  curl,
-  autoPatchelfHook,
-  libgcc,
+  symlinkJoin,
+  mongodb-server-src,
+  mongosh-src,
 }:
-stdenv.mkDerivation {
+symlinkJoin {
   pname = "mongodb-bin";
   version = "1.0.1";
-  srcs = [
-    (fetchurl {
-      url = "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-ubuntu2204-6.0.14.tgz";
-      hash = "sha256-1MW3pVIffdxq63gY64ozM1erWM2ou2L8T+MTfG+ZPLg=";
-    })
-    (fetchurl {
-      url = "https://downloads.mongodb.com/compass/mongosh-2.8.2-linux-x64.tgz";
-      hash = "sha256-nkEtOLbaoTRawo1JnQf4Dooj4aBZO/bD4F9NLUdD6+s=";
-    })
+  paths = [
+    mongodb-server-src
+    mongosh-src
   ];
-  sourceRoot = ".";
-  nativeBuildInputs = [ autoPatchelfHook ];
-  buildPhase = ''
-    mkdir -p $out/bin
-    cp mongosh-2.8.2-linux-x64/bin/mongosh $out/bin/mongo
-    cp mongodb-linux-x86_64-ubuntu2204-6.0.14/bin/mongod $out/bin/mongod
+  postBuild = ''
+    mv "$out/bin/mongosh" "$out/bin/mongo"
   '';
-  buildInputs = [
-    openssl
-    curl
-    xz
-    libgcc
-  ];
+  meta.platforms = [ "x86_64-linux" ];
 }
