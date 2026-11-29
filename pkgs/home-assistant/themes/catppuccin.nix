@@ -1,7 +1,7 @@
 { fetchFromGitHub, buildTheme }:
 buildTheme {
   pname = "hass-theme-catppuccin";
-  version = "unstable-2024-03-20";
+  version = "2.1.3";
 
   src = fetchFromGitHub {
     owner = "catppuccin";

@@ -1,7 +1,7 @@
 { fetchFromGitHub, stdenvNoCC }:
 stdenvNoCC.mkDerivation {
   pname = "ai-robots-txt";
-  version = "unstable-2026-03-07";
+  version = "2.2";
 
   src = fetchFromGitHub {
     owner = "ai-robots-txt";

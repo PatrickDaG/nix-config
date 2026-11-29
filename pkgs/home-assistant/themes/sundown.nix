@@ -1,7 +1,7 @@
 { fetchFromGitHub, buildTheme }:
 buildTheme {
   pname = "hass-theme-sundown";
-  version = "unstable-2020-07-29";
+  version = "1.0.6";
 
   src = fetchFromGitHub {
     owner = "am80l";

@@ -1,7 +1,7 @@
 { fetchFromGitHub, buildTheme }:
 buildTheme {
   pname = "hass-theme-caule";
-  version = "unstable-2023-10-05";
+  version = ".1.3.3";
 
   src = fetchFromGitHub {
     owner = "ricardoquecria";

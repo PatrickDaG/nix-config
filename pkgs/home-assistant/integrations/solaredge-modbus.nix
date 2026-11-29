@@ -9,13 +9,13 @@ let
   attrs = rec {
     owner = "binsentsu";
     domain = "solaredge_modbus";
-    version = "2.0.3";
+    version = "V2.3.0";
 
     src = fetchFromGitHub {
       inherit owner;
       repo = "home-assistant-solaredge-modbus";
       tag = "V${version}";
-      hash = "sha256-Cb2/zeq+66xAjo6HYhDLxTOc6u/z4pAx1GrwTPB3Isk=";
+      hash = "sha256-AyWfgnaGwwxdP4SbX6WsxIkGZYGvwrapkgQTnX2EJMY=";
     };
     dependencies = [
       pymodbus

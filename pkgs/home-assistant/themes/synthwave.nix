@@ -1,7 +1,7 @@
 { fetchFromGitHub, buildTheme }:
 buildTheme {
   pname = "hass-theme-synthwave";
-  version = "unstable-2025-01-13";
+  version = "0.4.0";
 
   src = fetchFromGitHub {
     owner = "bbbenji";

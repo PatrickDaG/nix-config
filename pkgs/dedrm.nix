@@ -8,13 +8,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "dedrm";
-  version = "10.0.3";
+  version = "10.0.9";
 
   src = fetchFromGitHub {
     owner = "noDRM";
     repo = "DeDRM_tools";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BqRcN7ItZdB4d1MOLzsDXCruViyTOt395x/kJLHxOIs=";
+    hash = "sha256-BPNnIZwpafNa566BHK9IKG2PHVU8N8HJ4rR3ECSvyps=";
   };
 
   nativeBuildInputs = [

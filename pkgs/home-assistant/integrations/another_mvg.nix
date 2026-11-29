@@ -7,13 +7,13 @@ let
   attrs = rec {
     owner = "Nisbo";
     domain = "another_mvg";
-    version = "2.2.0.BETA.5";
+    version = "2.2.0";
 
     src = fetchFromGitHub {
       owner = "Nisbo";
       repo = "another_mvg";
       tag = "v${version}";
-      hash = "sha256-zmq0S3zN7mJCk8sUIfdaZvtqTHXjqC4OFqHr9MgiOto=";
+      hash = "sha256-VRdDmmObk1gSQLv+xPCiJp1Xft3zwaqIJpnAsxFq12g=";
     };
   };
 in

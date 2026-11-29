@@ -1,7 +1,7 @@
 { fetchFromGitHub, buildTheme }:
 buildTheme {
   pname = "hass-theme-cyberpunk";
-  version = "unstable-2022-03-07";
+  version = "0.0.5";
 
   src = fetchFromGitHub {
     owner = "flejz";

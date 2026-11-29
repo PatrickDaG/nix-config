@@ -1,7 +1,7 @@
 { fetchFromGitHub, buildTheme }:
 buildTheme {
   pname = "hass-theme-graphite";
-  version = "unstable-2025-01-06";
+  version = "2.7.6";
 
   src = fetchFromGitHub {
     owner = "TilmanGriesel";

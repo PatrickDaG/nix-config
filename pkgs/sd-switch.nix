@@ -1,7 +1,7 @@
 { rustPlatform, fetchFromGitea }:
 rustPlatform.buildRustPackage {
   pname = "sd-switch";
-  version = "0.6.3-pre";
+  version = "0.6.2";
 
   src = fetchFromGitea {
     domain = "forge.lel.lol";

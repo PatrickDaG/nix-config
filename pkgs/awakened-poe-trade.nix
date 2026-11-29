@@ -1,7 +1,7 @@
 { pkgs, fetchurl }:
 let
   name = "awakened-poe-trade";
-  version = "3.22.10003";
+  version = "3.30.102";
   description = "Path of Exile trading app for price checking";
   desktopEntry = pkgs.writeText "awakened-poe.desktop" ''
     [Desktop Entry]
@@ -26,7 +26,7 @@ pkgs.appimageTools.wrapType2 {
   inherit version;
   src = fetchurl {
     url = "https://github.com/SnosMe/awakened-poe-trade/releases/download/v${version}/${file}";
-    hash = "sha256-b+cDOmU0s0MqP5ZgCacmAon8UqDejG4HcOqi+Uf2dEM=";
+    hash = "sha256-h/hTWuuvFvHX+lvFSWc8rAd5Eeylp3eZBDzWkWu7zGM=";
   };
 
   extraInstallCommands = ''

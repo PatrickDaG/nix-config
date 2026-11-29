@@ -1,13 +1,13 @@
 { fetchFromGitHub, stdenvNoCC }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "yt-dlp-get-pot";
-  version = "0.2.0";
+  version = "0.3.0";
 
   src = fetchFromGitHub {
     owner = "coletdjnz";
     repo = "yt-dlp-get-pot";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-c5iKnZ7rYckbqvEI20nymOV6/QJAWyu/FX0QM6ps2D4=";
+    hash = "sha256-MtQFXWJByo/gyftMtywCCfpf8JtldA2vQP8dnpLEl7U=";
   };
 
   dontBuild = true;

@@ -1,13 +1,13 @@
 { fetchFromGitHub, stdenvNoCC }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "betterfox";
-  version = "142.0";
+  version = "154.0";
 
   src = fetchFromGitHub {
     owner = "yokoffing";
     repo = "Betterfox";
     tag = finalAttrs.version;
-    hash = "sha256-3xvZAMPdGfj8w2AaepWW5xAX05Ry+pN8peLMORKNTIc=";
+    hash = "sha256-mIP/WcXUcGrJsWCJzR4zqPOmt0BbbpTZVaN/MbIwBbw=";
   };
 
   dontBuild = true;

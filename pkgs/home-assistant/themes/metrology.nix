@@ -1,7 +1,7 @@
 { fetchFromGitHub, buildTheme }:
 buildTheme {
   pname = "hass-theme-metrology";
-  version = "unstable-2023-04-02";
+  version = ".2.0";
 
   src = fetchFromGitHub {
     owner = "Madelena";
