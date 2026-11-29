@@ -29,6 +29,9 @@
     claudius = "jclaude";
     pius = "jpi";
     codius = "jcodex";
+    claude = "jclaude";
+    pi = "jpi";
+    codex = "jcodex";
 
     ltar = "tar --exclude=\"*/*/*\" -tvf";
     untar = "tar -xvf";

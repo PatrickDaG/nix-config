@@ -52,7 +52,7 @@ in
     package = herdrPackage;
   };
   programs.omp = {
-    enable = true;
+    #enable = true;
     package = jomp;
   };
 
