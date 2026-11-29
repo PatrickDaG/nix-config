@@ -15,39 +15,63 @@ writeShellApplication {
   ];
   text = ''
 
-    if [[ ''${XDG_CURRENT_DESKTOP-} == sway ]]; then
-      PAREN=$(swaymsg -t get_tree | jq '.. | select(.type?) | select(.focused==true).pid')
-    elif [[ ''${XDG_CURRENT_DESKTOP-} == Hyprland ]]; then
-      PAREN=$(hyprctl activewindow -j | jq '.pid')
-    elif [[ ''${XDG_CURRENT_DESKTOP-} == niri ]]; then
-      PAREN=$(niri msg -j focused-window | jq '.pid')
-    else
-      PAREN=$(xdotool getwindowfocus getwindowpid)
-    fi
-
-    MAXDEPTH=0
-    SELECTED=0
-
-    function recurse() {
-      readarray -t CHILDREN < <(pgrep -P "$1")
-    	for i in "''${CHILDREN[@]}"; do
-
-    		if [[ "$(readlink -e "/proc/''${i}/exe")" == *"zsh"* ]] && [[ $2 -gt $MAXDEPTH ]]; then
-    			SELECTED="$i"
-    			MAXDEPTH="$2"
-    		fi
-    		recurse "$i" "$(( $2 + 1 ))"
-    	done
+    focused_pid() {
+      case "''${XDG_CURRENT_DESKTOP-}" in
+        sway) swaymsg -t get_tree | jq -er '.. | select(.type?) | select(.focused==true).pid' ;;
+        Hyprland) hyprctl activewindow -j | jq -er '.pid' ;;
+        niri) niri msg -j focused-window | jq -er '.pid' ;;
+        *) xdotool getwindowfocus getwindowpid ;;
+      esac
     }
 
-    recurse "$PAREN" 1
+    herdr_cwd() {
+      local pane terminal
+      pane=$(herdr-app status | jq -er '.focused_pane') || return 1
+      terminal=$(herdr-app ls | jq -er --arg pane "$pane" '
+        .spaces[]
+        | select(.machine == null or .machine == "")
+        | .tabs[].terminals[]
+        | select(.pane == $pane)
+        | .terminal
+      ') || return 1
+      hc get --json "$terminal" | jq -er '.foreground.cwd // .cwd'
+    }
 
-    if [[ $SELECTED == 0 ]]; then
-    	echo "not zsh found"
-    	exit 1
+    recurse() {
+      local -a children
+      local child
+      readarray -t children < <(pgrep -P "$1")
+      for child in "''${children[@]}"; do
+        if [[ "$(readlink -e "/proc/$child/exe")" == *zsh* ]] && [[ $2 -gt $maxdepth ]]; then
+          selected=$child
+          maxdepth=$2
+        fi
+        recurse "$child" "$(( $2 + 1 ))"
+      done
+    }
+
+    focused_cwd() {
+      local parent selected=0 maxdepth=0
+      parent=$(focused_pid) || return 1
+      [[ $parent =~ ^[1-9][0-9]*$ ]] || return 1
+
+      # Herdr GUI panes run under herdr-core, not under the window process.
+      case "$(readlink "/proc/$parent/exe")" in
+        */herdr-app|*/.herdr-app-wrapped)
+          herdr_cwd
+          ;;
+        *)
+          recurse "$parent" 1
+          [[ $selected != 0 ]] || return 1
+          readlink -e "/proc/$selected/cwd"
+          ;;
+      esac
+    }
+
+    if ! cwd=$(focused_cwd 2>/dev/null) || [[ ! -d $cwd ]]; then
+      cwd=$HOME
     fi
 
-    # kitty should be from user env
-    $TERMINAL --detach -d "$(readlink "/proc/''${SELECTED}/cwd")"
+    exec "$TERMINAL" --detach -d "$cwd"
   '';
 }
