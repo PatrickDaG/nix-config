@@ -1,4 +1,8 @@
-{ config, ... }:
+{ config, globals, ... }:
+let
+  wg = globals.wireguard.services-flat.hosts;
+  waitForWireguard = "systemd-networkd-wait-online@services-flat.service";
+in
 {
   age.secrets.mosquitto-pw-home_assistant = {
     mode = "440";
@@ -12,7 +16,7 @@
     persistence = true;
     listeners = [
       {
-        acl = [ "pattern readwrite #" ];
+        address = wg.${config.node.name}.ipv4;
         users.home_assistant = {
           passwordFile = config.age.secrets.mosquitto-pw-home_assistant.path;
           acl = [ "readwrite #" ];
@@ -22,10 +26,13 @@
     ];
   };
 
-  networking.nftables.firewall.rules.mqtt = {
-    from = [ "untrusted" ];
-    to = [ "local" ];
-    allowedTCPPorts = [ 1883 ];
+  globals.wireguard.services-flat.hosts.${config.node.name}.firewallRuleForNode = {
+    patricknix-homeassistant.allowedTCPPorts = [ 1883 ];
+    patricknix-zigbee2mqtt.allowedTCPPorts = [ 1883 ];
+  };
+  systemd.services.mosquitto = {
+    wants = [ waitForWireguard ];
+    after = [ waitForWireguard ];
   };
 
   environment.persistence."/persist".directories = [

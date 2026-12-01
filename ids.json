@@ -22,6 +22,8 @@
 	"patricknix-homeassistant": 109,
 	"patricknix-esphome": 110,
 	"patricknix-nginx": 111,
+	"patricknix-mosquitto": 112,
+	"patricknix-zigbee2mqtt": 113,
 	"desktopnix": 200,
 	"mailnix": 201,
 	"patricknix": 202,

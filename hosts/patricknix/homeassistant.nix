@@ -2,6 +2,7 @@
   config,
   globals,
   lib,
+  nodes,
   pkgs,
   ...
 }:
@@ -35,11 +36,12 @@ let
   };
 in
 {
-  imports = [
-    ../../config/services/homeassistant-common.nix
-    ./mosquitto.nix
-    ./zigbee2mqtt.nix
-  ];
+  imports = [ ../../config/services/homeassistant-common.nix ];
+
+  # For MQTT integration setup in the UI; only root needs to read this file.
+  age.secrets.mosquitto-pw-home_assistant = {
+    inherit (nodes.patricknix-mosquitto.config.age.secrets.mosquitto-pw-home_assistant) rekeyFile;
+  };
 
   globals.services.homeassistant-patricknix.host = config.node.name;
 

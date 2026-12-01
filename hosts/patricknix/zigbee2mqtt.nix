@@ -2,12 +2,15 @@
   config,
   globals,
   lib,
+  nodes,
   ...
 }:
 let
   cfg = config.services.zigbee2mqtt;
   networkKey = "${cfg.dataDir}/network-key.yaml";
   mqttCredentials = "/run/zigbee2mqtt/mqtt.yaml";
+  wg = globals.wireguard.services-flat.hosts;
+  waitForWireguard = "systemd-networkd-wait-online@services-flat.service";
 in
 {
   globals.services.zigbee2mqtt-patricknix.host = config.node.name;
@@ -15,6 +18,10 @@ in
     [
       cfg.settings.frontend.port
     ];
+
+  age.secrets.mosquitto-pw-home_assistant = {
+    inherit (nodes.patricknix-mosquitto.config.age.secrets.mosquitto-pw-home_assistant) rekeyFile;
+  };
 
   services.zigbee2mqtt = {
     enable = true;
@@ -25,7 +32,7 @@ in
       };
       homeassistant.enabled = true;
       mqtt = {
-        server = "mqtt://127.0.0.1:1883";
+        server = "mqtt://${wg.patricknix-mosquitto.ipv4}:1883";
         user = "home_assistant";
         password = "!${mqttCredentials} password";
       };
@@ -37,21 +44,15 @@ in
       };
       frontend = {
         enabled = true;
-        host = globals.wireguard.services-flat.hosts.${config.node.name}.ipv4;
+        host = wg.${config.node.name}.ipv4;
         port = 8080;
       };
     };
   };
 
   systemd.services.zigbee2mqtt = {
-    wants = [
-      "mosquitto.service"
-      "network-online.target"
-    ];
-    after = [
-      "mosquitto.service"
-      "network-online.target"
-    ];
+    wants = [ waitForWireguard ];
+    after = [ waitForWireguard ];
     serviceConfig = {
       LoadCredential = "mqtt-password:${config.age.secrets.mosquitto-pw-home_assistant.path}";
       RuntimeDirectory = "zigbee2mqtt";
