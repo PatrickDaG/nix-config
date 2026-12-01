@@ -6,7 +6,7 @@
 ## Hosts
 | | Name | Device | Description
 ---|---|---|---
-💻 | patricknix | HP Spectre x360 | Home automation server
+💻 | patricknix | HP Spectre x360 | Always-on home automation server
 💻 | thinknix | ThinkPad | Work laptop
 🖥️ | desktopnix | Intel i5-8600K <br> NVIDIA GeForce GTX 1080 <br> 32 GiB RAM | Patrick's desktop, used for most development and gaming
 🖥️ | elisabeth | AMD Ryzen 7 5800X <br> 32 GiB RAM | Server running most cloud services
