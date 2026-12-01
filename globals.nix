@@ -116,8 +116,11 @@ in
       homeassistant-nucnix = {
         domain = "ha.${globals.domains.web}";
       };
+      zigbee2mqtt-nucnix = {
+        domain = "zig.${globals.domains.web}";
+      };
       esphome-nucnix = {
-        domain = "esp-nucnix.${globals.domains.web}";
+        domain = "esph.${globals.domains.web}";
       };
       esphome = {
         domain = "esp.${globals.domains.web}";

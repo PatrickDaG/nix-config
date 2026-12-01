@@ -63,6 +63,7 @@
       greeter = uidGid 251;
       colord = uidGid 252;
       uinput = uidGid 252;
+      zigbee2mqtt = uidGid 259;
 
       systemd-oom = uidGid 300;
       systemd-coredump = uidGid 301;
