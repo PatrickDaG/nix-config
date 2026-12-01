@@ -19,8 +19,8 @@ in
       cfg.settings.frontend.port
     ];
 
-  age.secrets.mosquitto-pw-home_assistant = {
-    inherit (nodes.patricknix-mosquitto.config.age.secrets.mosquitto-pw-home_assistant) rekeyFile;
+  age.secrets.mosquitto-pw-zigbee2mqtt = {
+    inherit (nodes.patricknix-mosquitto.config.age.secrets.mosquitto-pw-zigbee2mqtt) rekeyFile;
   };
 
   services.zigbee2mqtt = {
@@ -30,10 +30,16 @@ in
         channel = 25;
         network_key = "!${networkKey} network_key";
       };
-      homeassistant.enabled = true;
+      # Keep the effective topics in sync with the broker ACLs.
+      homeassistant = {
+        enabled = true;
+        discovery_topic = "homeassistant";
+        status_topic = "homeassistant/status";
+      };
       mqtt = {
+        base_topic = "zigbee2mqtt";
         server = "mqtt://${wg.patricknix-mosquitto.ipv4}:1883";
-        user = "home_assistant";
+        user = "zigbee2mqtt";
         password = "!${mqttCredentials} password";
       };
       serial = {
@@ -54,7 +60,7 @@ in
     wants = [ waitForWireguard ];
     after = [ waitForWireguard ];
     serviceConfig = {
-      LoadCredential = "mqtt-password:${config.age.secrets.mosquitto-pw-home_assistant.path}";
+      LoadCredential = "mqtt-password:${config.age.secrets.mosquitto-pw-zigbee2mqtt.path}";
       RuntimeDirectory = "zigbee2mqtt";
       RuntimeDirectoryMode = "0700";
     };
