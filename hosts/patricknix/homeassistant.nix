@@ -5,6 +5,35 @@
   pkgs,
   ...
 }:
+let
+  dashboard = (pkgs.formats.yaml { }).generate "kiosk-dashboard.yaml" {
+    views = [
+      {
+        title = "Kitchen";
+        cards = [
+          {
+            type = "button";
+            name = "Home Assistant";
+            icon = "mdi:home-assistant";
+            tap_action = {
+              action = "navigate";
+              navigation_path = "/lovelace/0";
+            };
+          }
+          {
+            type = "button";
+            name = "Mealie";
+            icon = "mdi:book-open-variant";
+            tap_action = {
+              action = "url";
+              url_path = "https://${globals.services.mealie.domain}/";
+            };
+          }
+        ];
+      }
+    ];
+  };
+in
 {
   imports = [
     ../../config/services/homeassistant-common.nix
@@ -45,6 +74,13 @@
       http = {
         use_x_forwarded_for = true;
         trusted_proxies = [ globals.wireguard.services-flat.hosts.patricknix-nginx.ipv4 ];
+      };
+      lovelace.dashboards.kiosk-home = {
+        mode = "yaml";
+        title = "Kitchen";
+        icon = "mdi:tablet-dashboard";
+        show_in_sidebar = true;
+        filename = dashboard;
       };
       "scene ui" = "!include scenes.yaml";
       "script ui" = "!include scripts.yaml";

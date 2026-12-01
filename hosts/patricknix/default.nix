@@ -16,6 +16,7 @@
 
     ./fs.nix
     ./guests.nix
+    ./kiosk.nix
     ./net.nix
   ];
 
