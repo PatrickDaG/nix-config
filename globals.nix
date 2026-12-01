@@ -113,13 +113,13 @@ in
       homeassistant = {
         domain = "hs.${globals.domains.web}";
       };
-      homeassistant-nucnix = {
+      homeassistant-patricknix = {
         domain = "ha.${globals.domains.web}";
       };
-      zigbee2mqtt-nucnix = {
+      zigbee2mqtt-patricknix = {
         domain = "zig.${globals.domains.web}";
       };
-      esphome-nucnix = {
+      esphome-patricknix = {
         domain = "esph.${globals.domains.web}";
       };
       esphome = {

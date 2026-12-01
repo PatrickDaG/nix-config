@@ -6,11 +6,10 @@
 ## Hosts
 | | Name | Device | Description
 ---|---|---|---
-💻 | patricknix | HP spectre x360 | Patrick's laptop, mainly used for on the go university
+💻 | patricknix | HP Spectre x360 | Home automation server
 💻 | thinknix | ThinkPad | Work laptop
 🖥️ | desktopnix | Intel i5-8600K <br> NVIDIA GeForce GTX 1080 <br> 32 GiB RAM | Patrick's desktop, used for most development and gaming
 🖥️ | elisabeth | AMD Ryzen 7 5800X <br> 32 GiB RAM | Server running most cloud services
-🖥️ | nucnix | Intel NUC | Gateway for internal home network
 🖥️ | mailnix | Hetzner VPS | Static IP server running mail
 🖥️ | torweg | Hetzner VPS | Static IP server running gateway services
 

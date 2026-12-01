@@ -30,6 +30,7 @@
       rpool = mkZpool { datasets = impermanenceZfsDatasets; };
     };
   };
+  snapshots.zfs = true;
   systemIdentity = {
     enable = true;
     pcr15 = "a8cfdc8ec869f9edf4635129ba6bb19a076a5d234655cf4684286dc57e325a38";

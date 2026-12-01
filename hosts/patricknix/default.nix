@@ -85,6 +85,7 @@
 
     #keep-sorted start
     ../../config/support/bluetooth.nix
+    ../../config/support/initrd-ssh.nix
     ../../config/support/laptop.nix
     ../../config/support/nvidia.nix
     ../../config/support/physical.nix
@@ -97,6 +98,7 @@
 
     ./net.nix
     ./fs.nix
+    ./guests.nix
 
     ../../users/patrick
   ];

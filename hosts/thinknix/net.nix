@@ -7,11 +7,11 @@
     "/var/lib/iwd"
   ];
   age.secrets.eduroam = {
-    rekeyFile = ../patricknix/secrets/iwd/eduroam.8021x.age;
+    rekeyFile = ./secrets/iwd/eduroam.8021x.age;
     path = "/var/lib/iwd/eduroam.8021x";
   };
   age.secrets.wg-priv-key = {
-    rekeyFile = ../patricknix/secrets/wg-mpi-priv-key.age;
+    rekeyFile = ./secrets/wg-mpi-priv-key.age;
   };
   networking.nftables.firewall.zones.untrusted.interfaces = [
     "lan01"
