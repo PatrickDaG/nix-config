@@ -50,9 +50,9 @@
       OIDC_USER_GROUP = "mealie.access@${globals.services.kanidm.domain}";
       OIDC_ADMIN_GROUP = "mealie.admins@${globals.services.kanidm.domain}";
     };
-    extraOptions = [
-      "--forwarded-allow-ips=${globals.wireguard.services.hosts.elisabeth-nginx.ipv4}"
-    ];
+    # extraOptions = [
+    #   "--forwarded-allow-ips=${globals.wireguard.services.hosts.elisabeth-nginx.ipv4}"
+    # ];
     credentialsFile = config.age.secrets.oauth2-client-secret.path;
   };
   environment.persistence."/persist".directories = [
