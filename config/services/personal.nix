@@ -13,5 +13,7 @@
     ./linkwarden.nix
     # Port 3004
     ./atuin.nix
+    # Port 3005
+    ./homebox.nix
   ];
 }
