@@ -75,7 +75,7 @@ in
         domain = "ff-import.${globals.domains.web}";
       };
       homebox = {
-        domain = "homebox.${globals.domains.web}";
+        domain = "hb.${globals.domains.web}";
       };
       invidious = {
         domain = "yt.${globals.domains.web}";

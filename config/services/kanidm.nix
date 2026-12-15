@@ -69,6 +69,11 @@
       mode = "440";
       group = "kanidm";
     };
+    oauth2-homebox = {
+      generator.script = "alnum";
+      mode = "440";
+      group = "kanidm";
+    };
   };
   services.kanidm = {
     package = pkgs.kanidm_1_11.withSecretProvisioning;
@@ -236,6 +241,20 @@
           "groups"
         ];
         preferShortUsername = true;
+      };
+
+      groups."homebox.access" = { };
+      systems.oauth2.homebox = {
+        displayName = "Homebox";
+        originUrl = "https://${globals.services.homebox.domain}/api/v1/users/login/oidc/callback";
+        originLanding = "https://${globals.services.homebox.domain}/";
+        basicSecretFile = config.age.secrets.oauth2-homebox.path;
+        scopeMaps."homebox.access" = [
+          "openid"
+          "email"
+          "profile"
+          "groups"
+        ];
       };
 
       # oauth2 proxy groups

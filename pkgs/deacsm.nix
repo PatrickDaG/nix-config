@@ -1,24 +1,45 @@
 {
   fetchFromGitHub,
   lib,
-  openssl_legacy,
+  openssl,
   pkgsCross,
   python3,
   python3Packages,
   stdenv,
   stdenvNoCC,
+  writeText,
   zip,
 }:
 let
+  # Preserve legacy cipher support for DeACSM without changing system OpenSSL.
+  opensslLegacy = openssl.override {
+    conf = writeText "deacsm-openssl.cnf" ''
+      openssl_conf = openssl_init
+
+      [openssl_init]
+      providers = provider_sect
+
+      [provider_sect]
+      default = default_sect
+      legacy = legacy_sect
+
+      [default_sect]
+      activate = 1
+
+      [legacy_sect]
+      activate = 1
+    '';
+  };
+
   oscrypto = python3Packages.oscrypto.overrideAttrs (_: {
     postPatch = ''
       for file in oscrypto/_openssl/_libcrypto_c{ffi,types}.py; do
         substituteInPlace "$file" \
-          --replace-fail "get_library('crypto', 'libcrypto.dylib', '42')" "'${lib.getLib openssl_legacy}/lib/libcrypto${stdenv.hostPlatform.extensions.sharedLibrary}'"
+          --replace-fail "get_library('crypto', 'libcrypto.dylib', '42')" "'${lib.getLib opensslLegacy}/lib/libcrypto${stdenv.hostPlatform.extensions.sharedLibrary}'"
       done
       for file in oscrypto/_openssl/_libssl_c{ffi,types}.py; do
         substituteInPlace "$file" \
-          --replace-fail "get_library('ssl', 'libssl', '44')" "'${lib.getLib openssl_legacy}/lib/libssl${stdenv.hostPlatform.extensions.sharedLibrary}'"
+          --replace-fail "get_library('ssl', 'libssl', '44')" "'${lib.getLib opensslLegacy}/lib/libssl${stdenv.hostPlatform.extensions.sharedLibrary}'"
       done
     '';
   });
@@ -53,7 +74,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     bash ./bundle_calibre_plugin.sh
 
     # Keep OpenSSL alive when Calibre plugin is installed from this ZIP.
-    printf '%s' '${lib.getLib openssl_legacy}' > .nix-openssl-legacy
+    printf '%s' '${lib.getLib opensslLegacy}' > .nix-openssl-legacy
     zip -0 calibre-plugin.zip .nix-openssl-legacy
 
     runHook postBuild

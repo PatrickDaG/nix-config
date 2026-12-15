@@ -238,6 +238,7 @@ in
     })
     (blockOf "homeassistant" { })
     (blockOf "atuin" { port = 3004; })
+    (blockOf "homebox" { port = 3005; })
     #(blockOf "habitica" { port = 80; })
     (blockOf "esphome" {
       port = 3001;
