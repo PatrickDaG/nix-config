@@ -31,7 +31,6 @@ in
       HBOX_OIDC_ISSUER_URL = "https://${globals.services.kanidm.domain}/oauth2/openid/homebox";
       HBOX_OIDC_SCOPE = "openid email profile groups";
       HBOX_OIDC_ALLOWED_GROUPS = "homebox.access@${globals.services.kanidm.domain}";
-      HBOX_OIDC_VERIFY_EMAIL = "true";
     };
   };
 

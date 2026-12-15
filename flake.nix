@@ -117,7 +117,7 @@
 
     # Make good looking
     stylix = {
-      url = "github:danth/stylix";
+      url = "github:nix-community/stylix";
       inputs = {
         # keep-sorted start
         flake-parts.follows = "flake-parts";

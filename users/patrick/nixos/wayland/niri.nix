@@ -175,7 +175,7 @@ in
             # For example, with 2 workspaces + 1 empty, indices 3, 4, 5 and so on
             # will all refer to the 3rd workspace.
             # keep this one just in case. All configs should have a "default" workspace
-            "Mod+j".action = focus-workspace "default";
+            "Mod+j".action.focus-workspace = [ "default" ];
             "Mod+Shift+j".action.move-window-to-workspace = "default";
 
           };
@@ -402,22 +402,22 @@ in
             };
           };
           binds = with config.lib.niri.actions; {
-            "Mod+d".action = focus-workspace "notes";
+            "Mod+d".action.focus-workspace = [ "notes" ];
             "Mod+Shift+d".action.move-window-to-workspace = "notes";
 
-            "Mod+u".action = focus-workspace "games";
+            "Mod+u".action.focus-workspace = [ "games" ];
             "Mod+Shift+u".action.move-window-to-workspace = "games";
 
-            "Mod+a".action = focus-workspace "second";
+            "Mod+a".action.focus-workspace = [ "second" ];
             "Mod+Shift+a".action.move-window-to-workspace = "second";
 
-            "Mod+x".action = focus-workspace "mail";
+            "Mod+x".action.focus-workspace = [ "mail" ];
             "Mod+Shift+x".action.move-window-to-workspace = "mail";
 
-            "Mod+F1".action = focus-workspace "twitch";
+            "Mod+F1".action.focus-workspace = [ "twitch" ];
             "Mod+Shift+F1".action.move-window-to-workspace = "twitch";
 
-            "Mod+F2".action = focus-workspace "comms";
+            "Mod+F2".action.focus-workspace = [ "comms" ];
             "Mod+Shift+F2".action.move-window-to-workspace = "comms";
           };
 
@@ -484,18 +484,18 @@ in
           };
           binds = with config.lib.niri.actions; {
 
-            "Mod+d".action = focus-workspace "notes";
+            "Mod+d".action.focus-workspace = [ "notes" ];
             "Mod+Shift+d".action.move-window-to-workspace = "notes";
-            "Mod+u".action = focus-workspace "comms";
+            "Mod+u".action.focus-workspace = [ "comms" ];
             "Mod+Shift+u".action.move-window-to-workspace = "comms";
 
-            "Mod+a".action = focus-workspace "second";
+            "Mod+a".action.focus-workspace = [ "second" ];
             "Mod+Shift+a".action.move-window-to-workspace = "second";
 
-            "Mod+x".action = focus-workspace "mail";
+            "Mod+x".action.focus-workspace = [ "mail" ];
             "Mod+Shift+x".action.move-window-to-workspace = "mail";
 
-            "Mod+F1".action = focus-workspace "todo";
+            "Mod+F1".action.focus-workspace = [ "todo" ];
             "Mod+Shift+F1".action.move-window-to-workspace = "todo";
           };
           spawn-at-startup = [

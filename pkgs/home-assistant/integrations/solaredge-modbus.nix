@@ -9,7 +9,7 @@ let
   attrs = rec {
     owner = "binsentsu";
     domain = "solaredge_modbus";
-    version = "V2.3.0";
+    version = "2.3.0";
 
     src = fetchFromGitHub {
       inherit owner;

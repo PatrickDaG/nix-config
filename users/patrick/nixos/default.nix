@@ -87,6 +87,7 @@ lib.optionalAttrs (!minimal) {
     ./programs/kitty.nix
     ./programs/steam.nix
     ./programs/thunderbird.nix
+    ./programs/spicetify.nix
     # Currently unused and need a lot of space
     #./programs/bottles.nix
     #./programs/minecraft.nix
