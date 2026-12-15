@@ -83,6 +83,8 @@ in
     };
   };
 
+  users.users.hass.extraGroups = [ "dialout" ];
+
   systemd.services.home-assistant.preStart = lib.mkBefore ''
     touch ${config.services.home-assistant.configDir}/{automations,scenes,scripts}.yaml
   '';

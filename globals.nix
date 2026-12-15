@@ -116,9 +116,6 @@ in
       homeassistant-patricknix = {
         domain = "ha.${globals.domains.web}";
       };
-      zigbee2mqtt-patricknix = {
-        domain = "zig.${globals.domains.web}";
-      };
       esphome-patricknix = {
         domain = "esph.${globals.domains.web}";
       };

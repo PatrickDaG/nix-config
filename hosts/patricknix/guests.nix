@@ -11,7 +11,6 @@ let
     "esphome"
     "nginx"
     "mosquitto"
-    "zigbee2mqtt"
   ];
 in
 {
@@ -62,7 +61,7 @@ in
     SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ATTRS{serial}=="d86f998a81f3ef119046bf1b6d9880ab", SYMLINK+="zigbee", GROUP="dialout", MODE="0660", TAG+="systemd", ENV{SYSTEMD_ALIAS}+="/dev/zigbee"
   '';
 
-  containers.zigbee2mqtt = {
+  containers.homeassistant = {
     extraFlags = [ "--bind=/dev/zigbee:/dev/zigbee" ];
     allowedDevices = [
       {
@@ -79,7 +78,7 @@ in
       devices = [
         "sys-subsystem-net-devices-lan01.device"
       ]
-      ++ lib.optional (unit == "container@zigbee2mqtt") "dev-zigbee.device";
+      ++ lib.optional (unit == "container@homeassistant") "dev-zigbee.device";
     in
     {
       requires = devices;

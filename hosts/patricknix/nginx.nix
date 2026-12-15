@@ -63,18 +63,6 @@
       '';
     };
 
-    virtualHosts.${globals.services.zigbee2mqtt-patricknix.domain} = {
-      forceSSL = true;
-      useACMEHost = "web";
-      locations."/" = {
-        proxyPass = "http://${
-          globals.wireguard.services-flat.hosts.${globals.services.zigbee2mqtt-patricknix.host}.ipv4
-        }:8080";
-        proxyWebsockets = true;
-        X-Frame-Options = "SAMEORIGIN";
-      };
-    };
-
     virtualHosts.${globals.services.esphome-patricknix.domain} = {
       forceSSL = true;
       useACMEHost = "web";
