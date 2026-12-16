@@ -25,16 +25,16 @@ writeShellApplication {
     }
 
     herdr_cwd() {
-      local pane terminal
+      local pane terminal_id
       pane=$(herdr-app status | jq -er '.focused_pane') || return 1
-      terminal=$(herdr-app ls | jq -er --arg pane "$pane" '
+      terminal_id=$(herdr-app ls | jq -er --arg pane "$pane" '
         .spaces[]
         | select(.machine == null or .machine == "")
         | .tabs[].terminals[]
         | select(.pane == $pane)
         | .terminal
       ') || return 1
-      hc get --json "$terminal" | jq -er '.foreground.cwd // .cwd'
+      hc get --json "$terminal_id" | jq -er '.foreground.cwd // .cwd'
     }
 
     recurse() {
