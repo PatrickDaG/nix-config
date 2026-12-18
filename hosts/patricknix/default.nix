@@ -18,6 +18,7 @@
     ./guests.nix
     ./kiosk.nix
     ./net.nix
+    ./thread.nix
   ];
 
   nixpkgs.hostPlatform = "x86_64-linux";
@@ -37,7 +38,7 @@
   services.tlp = {
     enable = true;
     settings = {
-      # Neither Ethernet nor the Zigbee coordinator should disappear while idle.
+      # Keep Ethernet and the Zigbee and Thread radios available while idle.
       USB_AUTOSUSPEND = 0;
       CPU_ENERGY_PERF_POLICY_ON_AC = "balance_power";
     };

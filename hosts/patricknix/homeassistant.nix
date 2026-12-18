@@ -46,7 +46,24 @@ in
       group = "hass";
       mode = "0700";
     }
+    {
+      directory = "/var/lib/private/matterjs-server";
+      mode = "0700";
+    }
   ];
+
+  # Accept the route to the Thread mesh advertised by the host on the LAN.
+  systemd.network.networks."10-mv-house" = {
+    networkConfig.IPv6AcceptRA = true;
+    ipv6AcceptRAConfig.UseRoutePrefix = true;
+  };
+
+  services.matterjs-server = {
+    enable = true;
+    listenAddress = "127.0.0.1";
+    extraArgs = [ "--primary-interface=mv-house" ];
+  };
+  systemd.services.matterjs-server.before = [ "home-assistant.service" ];
 
   globals.wireguard.services-flat.hosts.${config.node.name} = {
     firewallRuleForNode.patricknix-nginx.allowedTCPPorts = [ 8123 ];
@@ -58,7 +75,12 @@ in
   };
 
   services.home-assistant = {
-    extraComponents = [ "wake_on_lan" ];
+    extraComponents = [
+      "matter"
+      "otbr"
+      "thread"
+      "wake_on_lan"
+    ];
     customComponents = [ pkgs.home-assistant-custom-components.bambu-lab ];
     config = {
       wake_on_lan = { };
