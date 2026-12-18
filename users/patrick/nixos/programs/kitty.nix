@@ -29,6 +29,11 @@
       cursor = "#cccccc";
       shell_integration = "disabled";
 
+      # Used by clone-term to read the focused window's cwd and ssh session.
+      # The socket lives in the user-only runtime dir, kitty appends -<pid>.
+      allow_remote_control = "socket-only";
+      listen_on = "unix:\${XDG_RUNTIME_DIR}/kitty";
+
       selection_foreground = "#282c34";
       selection_background = "#979eab";
 

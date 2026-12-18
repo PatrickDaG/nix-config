@@ -44,6 +44,17 @@
         fi
       '')
       (builtins.readFile ./zshrc)
+      # Report host:cwd to kitty as a user var (OSC 1337 SetUserVar). Unlike the
+      # title, programs like nvim do not overwrite it and it passes through ssh.
+      # clone-term reads it to open a new terminal on the same host and directory.
+      ''
+        function __clone_term_report() {
+          [[ -n ''${KITTY_WINDOW_ID-} || -n ''${SSH_TTY-} ]] || return 0
+          printf '\e]1337;SetUserVar=clone_term=%s\a' "$(print -rn -- "$HOST:$PWD" | base64 -w0)"
+        }
+        autoload -Uz add-zsh-hook
+        add-zsh-hook precmd __clone_term_report
+      ''
       # TODO: rename hex -> pty-proxy once on atuin 18.16
       # Herdr detects agents via the pane's foreground process; the pty-proxy
       # would hide everything behind its own PTY. HERDR_ENV supports the older
