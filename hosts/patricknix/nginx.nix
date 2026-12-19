@@ -3,6 +3,10 @@
   globals,
   ...
 }:
+let
+  matter = globals.services.matter-patricknix;
+  matterUpstream = "http://${globals.wireguard.services-flat.hosts.${matter.host}.ipv4}:5580";
+in
 {
   globals.wireguard = {
     users.hosts.${config.node.name}.firewallRuleForAll.allowedTCPPorts = [
@@ -61,6 +65,25 @@
       extraConfig = ''
         client_max_body_size 500M;
       '';
+    };
+
+    virtualHosts.${matter.domain} = {
+      forceSSL = true;
+      useACMEHost = "web";
+      locations = {
+        "/".proxyPass = matterUpstream;
+        "= /ws" = {
+          proxyPass = matterUpstream;
+          proxyWebsockets = true;
+          # The Matter.js API has no login; only allow this dashboard to open browser sessions.
+          extraConfig = ''
+            if ($http_origin != "https://${matter.domain}") {
+              return 403;
+            }
+          '';
+        };
+        "/ble".return = "404";
+      };
     };
 
     virtualHosts.${globals.services.esphome-patricknix.domain} = {

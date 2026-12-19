@@ -37,7 +37,10 @@ in
 {
   imports = [ ../../config/services/homeassistant-common.nix ];
 
-  globals.services.homeassistant-patricknix.host = config.node.name;
+  globals.services = {
+    homeassistant-patricknix.host = config.node.name;
+    matter-patricknix.host = config.node.name;
+  };
 
   environment.persistence."/persist".directories = [
     {
@@ -60,13 +63,21 @@ in
 
   services.matterjs-server = {
     enable = true;
-    listenAddress = "127.0.0.1";
-    extraArgs = [ "--primary-interface=mv-house" ];
+    # Keep loopback working for Home Assistant; peer firewall rules gate remote access.
+    listenAddress = "0.0.0.0";
+    extraArgs = [
+      "--primary-interface=mv-house"
+      "--ble-proxy"
+    ];
   };
   systemd.services.matterjs-server.before = [ "home-assistant.service" ];
 
-  globals.wireguard.services-flat.hosts.${config.node.name} = {
-    firewallRuleForNode.patricknix-nginx.allowedTCPPorts = [ 8123 ];
+  globals.wireguard.services-flat.hosts.${config.node.name}.firewallRuleForNode = {
+    patricknix.allowedTCPPorts = [ 5580 ];
+    patricknix-nginx.allowedTCPPorts = [
+      8123
+      5580
+    ];
   };
   networking.nftables.firewall.rules.mdns = {
     from = [ "untrusted" ];

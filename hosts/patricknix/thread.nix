@@ -1,6 +1,13 @@
-{ config, globals, ... }:
+{
+  config,
+  globals,
+  lib,
+  pkgs,
+  ...
+}:
 let
   otbr = config.services.openthread-border-router;
+  matterHost = globals.wireguard.services-flat.hosts.${globals.services.matter-patricknix.host};
   networkDependencies = [
     "systemd-networkd-wait-online@services-flat.service"
     "sys-subsystem-net-devices-lan\\x2dhouse.device"
@@ -25,6 +32,31 @@ in
   systemd.services.otbr-agent = {
     wants = networkDependencies;
     after = networkDependencies;
+  };
+
+  hardware.bluetooth.enable = true;
+
+  # The host radio is outside the Home Assistant container's network namespace.
+  systemd.services.matter-ble-proxy = {
+    description = "Bluetooth commissioning proxy for Matter.js";
+    wantedBy = [ "multi-user.target" ];
+    wants = [
+      "bluetooth.service"
+      "container@homeassistant.service"
+      "systemd-networkd-wait-online@services-flat.service"
+    ];
+    after = [
+      "bluetooth.service"
+      "container@homeassistant.service"
+      "systemd-networkd-wait-online@services-flat.service"
+    ];
+    serviceConfig = {
+      ExecStart = "${lib.getExe' pkgs.python3Packages.matter-ble-proxy "matter-ble-proxy"} --server ws://${matterHost.ipv4}:5580/ble";
+      DynamicUser = true;
+      NoNewPrivileges = true;
+      Restart = "always";
+      RestartSec = "5s";
+    };
   };
 
   globals.wireguard.services-flat.hosts.${config.node.name}.firewallRuleForNode = {

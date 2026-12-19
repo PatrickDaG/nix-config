@@ -116,6 +116,9 @@ in
       homeassistant-patricknix = {
         domain = "ha.${globals.domains.web}";
       };
+      matter-patricknix = {
+        domain = "matter.${globals.domains.web}";
+      };
       esphome-patricknix = {
         domain = "esph.${globals.domains.web}";
       };
