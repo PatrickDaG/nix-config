@@ -45,10 +45,8 @@ lib.optionalAttrs (!minimal) {
     #   ];
     # };
   };
-  environment.persistence."/state".files = [
-    config.boot.lanzaboote.measuredBoot.pcrlockPolicy
-  ];
-  environment.persistence."/state".directories = [
-    config.boot.lanzaboote.measuredBoot.pcrlockDirectory
-  ];
+  environment.persistence."/state" = lib.mkIf config.boot.lanzaboote.measuredBoot.enable {
+    files = [ config.boot.lanzaboote.measuredBoot.pcrlockPolicy ];
+    directories = [ config.boot.lanzaboote.measuredBoot.pcrlockDirectory ];
+  };
 }
