@@ -69,5 +69,18 @@
 
   #programs.streamcontroller.enable = true;
   hardware.opentabletdriver.enable = true;
+
+  services.sunshine = {
+    enable = true;
+    openFirewall = false; # Streaming is allowed only from thinknix on the users VPN.
+    capSysAdmin = true; # DRM/KMS capture on Niri.
+    settings = {
+      capture = "kms";
+      origin_web_ui_allowed = "pc";
+      output_name = "DP-4"; # AORUS FO32U2P
+      upnp = "off";
+    };
+  };
+  hm.home.persistence."/state".directories = [ ".config/sunshine" ];
   topology.self.icon = "devices.desktop";
 }

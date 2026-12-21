@@ -2,6 +2,7 @@
   inputs,
   lib,
   config,
+  pkgs,
   ...
 }:
 {
@@ -32,6 +33,11 @@
 
     ../../users/patrick/nixos
   ];
+
+  hm.home = {
+    packages = [ pkgs.moonlight-qt ];
+    persistence."/state".directories = [ ".config/Moonlight Game Streaming Project" ];
+  };
 
   hardware.trackpoint.enable = lib.mkDefault true;
   hardware.trackpoint.emulateWheel = lib.mkDefault config.hardware.trackpoint.enable;

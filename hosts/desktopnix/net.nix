@@ -37,5 +37,19 @@
     "/var/lib/iwd"
     #"/etc/mullvad-vpn"
   ];
-  globals.wireguard.users.hosts.${config.node.name} = { };
+  globals.wireguard.users.hosts.${config.node.name}.firewallRuleForNode.thinknix = {
+    # Sunshine streaming and pairing, excluding the local web UI on TCP 47990.
+    allowedTCPPorts = [
+      47984
+      47989
+      48010
+    ];
+    allowedUDPPorts = [
+      47998
+      47999
+      48000
+      48002
+      48010
+    ];
+  };
 }
