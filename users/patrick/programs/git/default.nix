@@ -130,7 +130,7 @@ in
           allowed-signers = allowedSigners;
         };
       };
-      git.sign-on-push = true;
+      revsets.git-sign-on-push = "~signed() & mine()";
       revset-aliases = {
         "immutable_heads()" = "builtin_immutable_heads() | (trunk().. & ~mine())";
         "closest_bookmark(to)" = "heads(::to & bookmarks())";
