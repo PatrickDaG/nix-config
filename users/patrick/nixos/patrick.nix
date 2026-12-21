@@ -20,37 +20,28 @@
           ))
           #keep-sorted start
           bashInteractive
-          btop-cuda
           #crosspipe
-          dig
           discord
-          dust
           element-desktop
           feh
-          gh-dash
-          glow
-          hyperfine
-          magic-wormhole
           mpv
           #nextcloud-client # 2GB?
-          nix-output-monitor
           obsidian
           pandoc # for obsidian
           pass
           pinentry-gnome3 # for yubikey pinentry
-          ripgrep-all
           signal-desktop
           streamlink
           #streamlink-twitch-gui-bin # Why this 500MB????
-          timewarrior
           zathura
           zotero
           #keep-sorted end
         ];
+        desktopnix = [ btop-cuda ];
         thinknix = [
+          btop
           slack
           zulip
-          galaxy-buds-client
           #pdfpc
         ];
       };

@@ -508,7 +508,7 @@
         hass-theme-synthwave
       ];
     in
-    lib.mkBefore (''
+    lib.mkBefore ''
       if [[ -e ${config.services.home-assistant.configDir}/secrets.yaml ]]; then
         rm ${config.services.home-assistant.configDir}/secrets.yaml
       fi
@@ -534,7 +534,7 @@
           done
         done
       )
-    '');
+    '';
   age.secrets.hass-influxdb-token = {
     generator.script = "alnum";
     mode = "440";
