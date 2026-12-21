@@ -2,6 +2,7 @@
 let
   exe = lib.getExe (
     pkgs.nixvim.makeNixvim {
+      nixpkgs.pkgs = pkgs;
       package = pkgs.neovim-clean;
 
       opts = {
