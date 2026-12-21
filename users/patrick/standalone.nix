@@ -10,19 +10,7 @@
     inputs.nixvim.homeModules.nixvim
     inputs.omp.homeManagerModules.default
 
-    ./alias.nix
-    ./ssh.nix
-    ./programs/claude.nix
-    ./programs/codex.nix
-    ./programs/direnv.nix
-    ./programs/gdb.nix
-    ./programs/git
-    ./programs/nix.nix
-    ./programs/htop.nix
-    ./programs/nvim
-    ./programs/pager.nix
-    ./programs/pi.nix
-    ./programs/zsh
+    ./shared.nix
   ];
 
   home = {

@@ -29,7 +29,7 @@
     ./net.nix
     ./fs.nix
 
-    ../../users/patrick
+    ../../users/patrick/nixos
   ];
   stylix.fonts.sizes = {
     terminal = 9;

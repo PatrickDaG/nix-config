@@ -27,7 +27,6 @@
           dust
           element-desktop
           feh
-          gh
           gh-dash
           glow
           hyperfine
@@ -35,7 +34,6 @@
           mpv
           #nextcloud-client # 2GB?
           nix-output-monitor
-          nixpkgs-review
           obsidian
           pandoc # for obsidian
           pass

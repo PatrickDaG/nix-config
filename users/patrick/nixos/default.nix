@@ -50,20 +50,8 @@ lib.optionalAttrs (!minimal) {
   programs.nix-ld.enable = true;
 
   home-manager.users.patrick.imports = [
-    ../alias.nix
-    ../ssh.nix
-    ../programs/claude.nix
-    ../programs/codex.nix
-    ../programs/direnv.nix
-    ../programs/gdb.nix
-    ../programs/git
+    ../shared.nix
     ../programs/gpg
-    ../programs/htop.nix
-    ../programs/nvim
-    ../programs/nix.nix
-    ../programs/pager.nix
-    ../programs/pi.nix
-    ../programs/zsh
   ];
 
   hmForPatrick = true;

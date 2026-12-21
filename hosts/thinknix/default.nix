@@ -30,7 +30,7 @@
     ./net.nix
     ./fs.nix
 
-    ../../users/patrick
+    ../../users/patrick/nixos
   ];
 
   hardware.trackpoint.enable = lib.mkDefault true;
