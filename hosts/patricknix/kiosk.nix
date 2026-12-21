@@ -33,6 +33,7 @@ let
     xwayland disable
     seat * hide_cursor 1000
     input type:touch events enabled
+    input type:keyboard xkb_layout ${config.services.xserver.xkb.layout}
 
     # Keep Chromium's tab strip for touch navigation in both directions.
     exec ${browser}
